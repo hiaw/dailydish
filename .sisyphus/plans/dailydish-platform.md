@@ -407,11 +407,11 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
 10. Verify: `bun install` succeeds, `bunx turbo build` runs (even if no build scripts yet)
 
 **QA**:
-- `bun install` completes without errors
-- `bunx turbo build` exits 0 (no-ops are fine at this stage)
-- All 6 workspace packages detected: `bunx turbo ls` shows `apps/web`, `apps/api`, `apps/agent-image`, `packages/db`, `packages/auth`, `packages/shared`
-- `.env.example` contains every variable listed above
-- `cat turbo.json | jq '.pipeline'` shows `build`, `dev`, `test`, `lint`, `typecheck`
+- [x] `bun install` completes without errors
+- [x] `bunx turbo build` exits 0 (no-ops are fine at this stage)
+- [x] All 6 workspace packages detected: `bunx turbo ls` shows `apps/web`, `apps/api`, `apps/agent-image`, `packages/db`, `packages/auth`, `packages/shared`
+- [x] `.env.example` contains every variable listed above
+- [x] `cat turbo.json | jq '.pipeline'` shows `build`, `dev`, `test`, `lint`, `typecheck`
 
 ---
 

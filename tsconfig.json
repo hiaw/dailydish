@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@dailydish/db/*": ["packages/db/src/*"],
+      "@dailydish/auth/*": ["packages/auth/src/*"],
+      "@dailydish/shared/*": ["packages/shared/src/*"]
+    }
+  }
+}

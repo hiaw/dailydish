@@ -1,0 +1,17 @@
+{
+  "name": "@dailydish/auth",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "echo 'building'",
+    "dev": "echo 'dev'",
+    "test": "echo 'test'",
+    "lint": "echo 'lint'",
+    "typecheck": "echo 'typecheck'"
+  }
+}
