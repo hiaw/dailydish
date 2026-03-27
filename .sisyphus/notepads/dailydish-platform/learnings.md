@@ -6,3 +6,9 @@
 
 # Learnings
 - Added `exports` field to all workspace `package.json` files for proper module resolution in Turborepo/Bun workspaces.
+## Database Setup
+- Configured Drizzle ORM with Neon serverless driver.
+- Defined 7 tables in schema.ts.
+- Implemented RLS policies in rls.ts.
+- Generated initial migrations.
+- Verified with tests.

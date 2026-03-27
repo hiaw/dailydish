@@ -450,12 +450,12 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
 9. Run `bunx drizzle-kit generate` to create the initial migration SQL files in `packages/db/src/migrations/`
 
 **QA**:
-- `bun test --filter @dailydish/db` passes
-- `bunx drizzle-kit generate` produces migration files without errors
-- Schema exports all 7 tables: `users`, `sessions`, `accounts`, `verifications`, `onboarding_profiles`, `payment_records`, `deletion_jobs`
-- Every tenant-scoped table has a `user_id` column
-- `rls.ts` exports SQL statements for enabling RLS on `onboarding_profiles`, `payment_records`, `deletion_jobs`
-- No table uses a per-user schema — all tables are in the `public` schema
+- [x] `bun test --filter @dailydish/db` passes
+- [x] `bunx drizzle-kit generate` produces migration files without errors
+- [x] Schema exports all 7 tables: `users`, `sessions`, `accounts`, `verifications`, `onboarding_profiles`, `payment_records`, `deletion_jobs`
+- [x] Every tenant-scoped table has a `user_id` column
+- [x] `rls.ts` exports SQL statements for enabling RLS on `onboarding_profiles`, `payment_records`, `deletion_jobs`
+- [x] No table uses a per-user schema — all tables are in the `public` schema
 
 ---
 
