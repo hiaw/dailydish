@@ -9,9 +9,21 @@
   },
   "scripts": {
     "build": "echo 'building'",
-    "dev": "echo 'dev'",
-    "test": "echo 'test'",
+    "dev": "bun run src/index.ts",
+    "test": "vitest run",
     "lint": "echo 'lint'",
     "typecheck": "echo 'typecheck'"
+  },
+  "dependencies": {
+    "@dailydish/auth": "workspace:*",
+    "@dailydish/db": "workspace:*",
+    "@hono/node-server": "^1.19.11",
+    "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
+    "drizzle-orm": "0.39.3",
+    "hono": "^4.12.9"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "vitest": "^4.1.2"
   }
 }

@@ -10,8 +10,11 @@
   "scripts": {
     "build": "echo 'building'",
     "dev": "echo 'dev'",
-    "test": "echo 'test'",
+    "test": "bun test",
     "lint": "echo 'lint'",
     "typecheck": "echo 'typecheck'"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
   }
 }
