@@ -7,6 +7,14 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "dependencies": {
+    "@dailydish/db": "*",
+    "better-auth": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "vitest": "latest"
+  },
   "scripts": {
     "build": "echo 'building'",
     "dev": "echo 'dev'",

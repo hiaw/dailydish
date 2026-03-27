@@ -5,8 +5,9 @@ export const users = pgTable('users', {
   email: text('email').unique().notNull(),
   name: text('name'),
   image: text('image'),
-  created_at: timestamp('created_at').defaultNow(),
-  updated_at: timestamp('updated_at'),
+  emailVerified: boolean('email_verified').default(false).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
   deletion_status: text('deletion_status').default('active'),
   deletion_requested_at: timestamp('deletion_requested_at'),
   fly_machine_id: text('fly_machine_id'),
@@ -16,23 +17,46 @@ export const users = pgTable('users', {
 
 export const sessions = pgTable('sessions', {
   id: text('id').primaryKey(),
-  user_id: text('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
+  userId: text('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
   token: text('token').notNull(),
-  expires_at: timestamp('expires_at').notNull(),
+  expiresAt: timestamp('expires_at').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').notNull(),
+  ipAddress: text('ip_address'),
+  userAgent: text('user_agent'),
 });
 
 export const accounts = pgTable('accounts', {
   id: text('id').primaryKey(),
-  user_id: text('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
-  provider: text('provider').notNull(),
-  provider_account_id: text('provider_account_id').notNull(),
+  userId: text('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
+  providerId: text('provider').notNull(),
+  accountId: text('provider_account_id').notNull(),
+  accessToken: text('access_token'),
+  refreshToken: text('refresh_token'),
+  idToken: text('id_token'),
+  accessTokenExpiresAt: timestamp('access_token_expires_at'),
+  refreshTokenExpiresAt: timestamp('refresh_token_expires_at'),
+  scope: text('scope'),
+  password: text('password'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').notNull(),
 });
 
 export const verifications = pgTable('verifications', {
   id: text('id').primaryKey(),
   identifier: text('identifier').notNull(),
   value: text('value').notNull(),
-  expires_at: timestamp('expires_at').notNull(),
+  expiresAt: timestamp('expires_at').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const jwks = pgTable('jwks', {
+  id: text('id').primaryKey(),
+  publicKey: text('public_key').notNull(),
+  privateKey: text('private_key').notNull(),
+  createdAt: timestamp('created_at').notNull(),
+  expiresAt: timestamp('expires_at'),
 });
 
 export const onboarding_profiles = pgTable('onboarding_profiles', {

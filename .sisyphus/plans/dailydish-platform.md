@@ -465,7 +465,7 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
 **Depends on**: Task 2
 
 **What to do**:
-1. In `packages/auth/`, install: `better-auth`
+1. In `packages/auth/`, install dependencies: `better-auth`
 2. Create `packages/auth/src/server.ts`:
    - Import `betterAuth` from `better-auth`
    - Import `drizzleAdapter` from `better-auth/adapters/drizzle`
@@ -498,11 +498,11 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Test that JWT plugin is loaded (verify `auth.options.plugins` contains jwt)
 
 **QA**:
-- `bun test --filter @dailydish/auth` passes
-- `auth` object exports successfully with JWT plugin loaded
-- Better Auth CLI `generate` confirms schema compatibility with Drizzle schema
-- Client factory function creates a valid auth client instance
-- Both Google and GitHub social providers configured (will error without real credentials, but config shape is correct)
+- [x] `bun test --filter @dailydish/auth` passes
+- [x] `auth` object exports successfully with JWT plugin loaded
+- [x] Better Auth CLI `generate` confirms schema compatibility with Drizzle schema
+- [x] Client factory function creates a valid auth client instance
+- [x] Both Google and GitHub social providers configured (will error without real credentials, but config shape is correct)
 
 ---
 
