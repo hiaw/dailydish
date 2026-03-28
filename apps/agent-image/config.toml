@@ -1,0 +1,23 @@
+[agent]
+name = "DailyDish Chef"
+identity = "/app/identity.md"
+soul = "/app/soul.md"
+agents = "/app/AGENTS.md"
+
+[memory]
+backend = "sqlite"
+path = "/data/memory.db"
+
+[gateway]
+host = "::"
+port = 8080
+# No public access — internal network only
+
+[security]
+autonomy = "Supervised"
+allowed_tools = ["send-email", "memory-store", "memory-recall"]
+# Strict sandboxing: no filesystem access, no internet, no shell
+sandbox = true
+
+[scheduler]
+enabled = true

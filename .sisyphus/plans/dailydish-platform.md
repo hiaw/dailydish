@@ -1114,14 +1114,14 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    ```
 
 **QA**:
-- `docker build -t dailydish-agent apps/agent-image/` builds successfully (requires Docker)
-- Dockerfile uses official ZeroClaw image from ghcr.io
-- `config.toml` restricts `allowed_tools` to only `send-email`, `memory-store`, `memory-recall`
-- `config.toml` sets `sandbox = true` and `autonomy = "Supervised"`
-- `fly.toml` has NO public ports — only internal services
-- Gateway binds to `::` (IPv6) for Fly.io `.internal` DNS compatibility
-- `identity.md` explicitly refuses non-food topics
-- Volume mounted at `/data` for SQLite persistence
+- [x] `docker build -t dailydish-agent apps/agent-image/` builds successfully (requires Docker)
+- [x] Dockerfile uses official ZeroClaw image from ghcr.io
+- [x] `config.toml` restricts `allowed_tools` to only `send-email`, `memory-store`, `memory-recall`
+- [x] `config.toml` sets `sandbox = true` and `autonomy = "Supervised"`
+- [x] `fly.toml` has NO public ports — only internal services
+- [x] Gateway binds to `::` (IPv6) for Fly.io `.internal` DNS compatibility
+- [x] `identity.md` explicitly refuses non-food topics
+- [x] Volume mounted at `/data` for SQLite persistence
 
 ---
 

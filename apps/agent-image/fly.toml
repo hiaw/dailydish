@@ -1,0 +1,26 @@
+app = "dailydish-agent"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# NO public services — internal network only
+# Accessible via: <machine-id>.vm.dailydish-agent.internal:8080
+
+[mounts]
+  source = "agent_data"
+  destination = "/data"
+  initial_size = "1"  # 1 GB
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8080
+  # No [[services.ports]] with public ports — keeps it private
+
+[checks]
+  [checks.health]
+    type = "http"
+    port = 8080
+    path = "/health"
+    interval = "60s"
+    timeout = "10s"

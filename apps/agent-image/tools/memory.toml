@@ -1,0 +1,7 @@
+[tool]
+name = "memory"
+description = "Store and recall information from persistent memory"
+
+[tool.config]
+backend = "sqlite"
+path = "/data/memory.db"
