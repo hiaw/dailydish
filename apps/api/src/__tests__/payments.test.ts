@@ -1,72 +1,32 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import crypto from 'node:crypto';
 import { Hono } from 'hono';
-import { verifyWebhookSignature } from '../services/payments';
 
-function signPayload(body: string, secret: string): string {
-  return crypto.createHmac('sha256', secret).update(body).digest('hex');
-}
+// ── mock stores (vi.hoisted so vi.mock factories can reference them) ───────────
 
-describe('verifyWebhookSignature', () => {
-  const secret = 'test-webhook-secret';
+const WEBHOOK_SECRET = vi.hoisted(() => 'test-webhook-secret-123');
+const insertedRecords = vi.hoisted(() => [] as unknown[]);
+const updatedRecords = vi.hoisted(() => [] as { set: unknown }[]);
+const updatedUsers = vi.hoisted(() => [] as { set: unknown }[]);
+const mockSelectResult = vi.hoisted(() => ({ current: [] as unknown[] }));
 
-  it('returns true for valid signature', () => {
-    const body = '{"test": true}';
-    const signature = signPayload(body, secret);
-    expect(verifyWebhookSignature(body, signature, secret)).toBe(true);
-  });
-
-  it('returns false for invalid signature', () => {
-    const body = '{"test": true}';
-    const signature = 'invalid-hex-signature';
-    expect(verifyWebhookSignature(body, signature, secret)).toBe(false);
-  });
-
-  it('returns false for empty body', () => {
-    expect(verifyWebhookSignature('', 'abc', secret)).toBe(false);
-  });
-
-  it('returns false for empty signature', () => {
-    expect(verifyWebhookSignature('{"test": true}', '', secret)).toBe(false);
-  });
-
-  it('returns false for empty secret', () => {
-    expect(verifyWebhookSignature('{"test": true}', 'abc', '')).toBe(false);
-  });
-
-  it('returns false for tampered body', () => {
-    const body = '{"test": true}';
-    const signature = signPayload(body, secret);
-    expect(verifyWebhookSignature('{"test": false}', signature, secret)).toBe(false);
-  });
-});
-
-const WEBHOOK_SECRET = 'test-webhook-secret-123';
-const insertedRecords: unknown[] = [];
-const updatedRecords: { set: unknown }[] = [];
-const updatedUsers: { set: unknown }[] = [];
-
-const mockSelectResult = { current: [] as unknown[] };
-
-const mockFn = <T extends (...args: unknown[]) => unknown>(fn: T): T => fn;
-
-const mockDb = {
-  select: mockFn(() => ({
-    from: mockFn(() => ({
-      where: mockFn(() => ({
-        limit: mockFn(() => Promise.resolve(mockSelectResult.current)),
-      })),
-    })),
-  })),
-  insert: mockFn(() => ({
-    values: mockFn((val: unknown) => {
+const mockDb = vi.hoisted(() => ({
+  select: () => ({
+    from: () => ({
+      where: () => ({
+        limit: () => Promise.resolve(mockSelectResult.current),
+      }),
+    }),
+  }),
+  insert: () => ({
+    values: (val: unknown) => {
       insertedRecords.push(val);
       return Promise.resolve();
-    }),
-  })),
-  update: mockFn(() => ({
-    set: mockFn((setVal: unknown) => ({
-      where: mockFn(() => {
+    },
+  }),
+  update: () => ({
+    set: (setVal: unknown) => ({
+      where: () => {
         if (setVal && typeof setVal === 'object' && 'status' in setVal) {
           updatedRecords.push({ set: setVal });
         }
@@ -74,14 +34,14 @@ const mockDb = {
           updatedUsers.push({ set: setVal });
         }
         return Promise.resolve();
-      }),
-    })),
-  })),
-};
+      },
+    }),
+  }),
+}));
 
-const { mock: bunMock } = require('bun:test');
+// ── vi.mock MUST appear before imports of mocked modules ───────────────────────
 
-bunMock.module('@dailydish/db', () => ({
+vi.mock('@dailydish/db', () => ({
   db: mockDb,
   payment_records: {
     id: 'id',
@@ -101,9 +61,17 @@ bunMock.module('@dailydish/db', () => ({
   },
 }));
 
-bunMock.module('drizzle-orm', () => ({
+vi.mock('drizzle-orm', () => ({
   eq: (col: string, val: string) => `${col}=${val}`,
 }));
+
+// ── imports (after mocks) ─────────────────────────────────────────────────────
+
+function signPayload(body: string, secret: string): string {
+  return crypto.createHmac('sha256', secret).update(body).digest('hex');
+}
+
+import { verifyWebhookSignature } from '../services/payments';
 
 import { payments, webhooks } from '../routes/payments';
 

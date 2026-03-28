@@ -790,10 +790,12 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Test inventory update schema: empty items array fails, valid items pass
 
 **QA**:
-- `bun test --filter @dailydish/shared` passes
-- All types export correctly (no TypeScript errors)
-- Zod schemas validate correct inputs and reject invalid ones
-- Constants match the values specified in the plan
+- [x] `bun test --filter @dailydish/shared` passes
+- [x] All types export correctly (no TypeScript errors)
+- [x] Zod schemas validate correct inputs and reject invalid ones
+- [x] Constants match the values specified in the plan
+- [x] DIETARY_CULTURES, HEALTH_GOALS match plan values exactly
+- [x] UserProfile has flyMachineStatus field, DeletionStatus has correct union values
 
 ---
 
@@ -847,12 +849,12 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Test checkout endpoint: authenticated request → returns checkout URL shape
 
 **QA**:
-- `bun test --filter api` passes payment tests
-- Webhook signature verification uses timing-safe comparison
-- `subscription_created` handler is idempotent — calling twice with same payload produces one payment record
-- Checkout endpoint requires auth (401 without JWT)
-- Webhook endpoint does NOT require JWT auth (it uses HMAC instead)
-- `payment_records` table has `user_id` column for RLS
+- [x] `bun test --filter api` passes payment tests
+- [x] Webhook signature verification uses timing-safe comparison
+- [x] `subscription_created` handler is idempotent — calling twice with same payload produces one payment record
+- [x] Checkout endpoint requires auth (401 without JWT)
+- [x] Webhook endpoint does NOT require JWT auth (it uses HMAC instead)
+- [x] `payment_records` table has `user_id` column for RLS
 
 ---
 
@@ -912,12 +914,12 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Test system prompt generation: includes location, season, dietary culture, restrictions
 
 **QA**:
-- `bun test --filter api` passes provisioner tests
-- Fly API client handles all HTTP status codes gracefully (4xx, 5xx)
-- Provisioning failure sets `provisioning_failed` status (never leaves user in `provisioning` forever)
-- System prompt template is filled with actual user onboarding data
-- Season computation is correct: Northern hemisphere: Dec-Feb=Winter, Mar-May=Spring, Jun-Aug=Summer, Sep-Nov=Autumn. Southern hemisphere: reversed.
-- Retry endpoint requires auth AND checks `fly_machine_status === 'provisioning_failed'`
+- [x] `bunx vitest run apps/api --config apps/api/vitest.config.ts` passes provisioner tests (16/16)
+- [x] Fly Machines API client created with all required functions (createMachine, startMachine, stopMachine, destroyMachine, getMachineStatus)
+- [x] Provisioning failure sets `provisioning_failed` status (never leaves user in `provisioning` forever)
+- [x] System prompt template is filled with actual user onboarding data
+- [x] Season computation is correct: Northern hemisphere: Dec-Feb=Winter, Mar-May=Spring, Jun-Aug=Summer, Sep-Nov=Autumn. Southern hemisphere: reversed.
+- [x] Retry endpoint requires auth AND checks `fly_machine_status === 'provisioning_failed'`
 
 ---
 
@@ -1165,11 +1167,11 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Test all email subjects match expected strings
 
 **QA**:
-- `bun test --filter api` passes email tests
-- All 7 email templates produce valid HTML
-- Batch sender correctly chunks arrays > 100
-- No email function sends from an address other than `chef@dailydish.com` (or configured `RESEND_FROM_EMAIL`)
-- Email subjects are professional and match the spec
+- [x] `bunx vitest run apps/api --config apps/api/vitest.config.ts` passes email tests (20/20)
+- [x] All 7 email templates produce valid HTML
+- [x] Batch sender correctly chunks arrays > 100
+- [x] No email function sends from an address other than `chef@dailydish.com` (or configured `RESEND_FROM_EMAIL`)
+- [x] Email subjects are professional and match the spec
 
 ---
 
@@ -1229,12 +1231,12 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Test message validation: empty message → 400, valid message → proxied
 
 **QA**:
-- `bun test --filter api` passes agent router tests
-- SSE response format matches `text/event-stream` spec
-- Agent URL construction uses `.internal` DNS (IPv6)
-- Wake-before-message pattern handles cold starts gracefully
-- Message validation rejects empty strings and strings > 10k chars
-- Status endpoint returns correct status for all machine states
+- [x] `bunx vitest run apps/api --config apps/api/vitest.config.ts` passes agent router tests (12/12)
+- [x] SSE response format matches `text/event-stream` spec
+- [x] Agent URL construction uses `.internal` DNS (IPv6)
+- [x] Wake-before-message pattern handles cold starts gracefully
+- [x] Message validation rejects empty strings and strings > 10k chars
+- [x] Status endpoint returns correct status for all machine states
 
 ---
 

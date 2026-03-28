@@ -17,10 +17,12 @@
   "dependencies": {
     "@dailydish/auth": "workspace:*",
     "@dailydish/db": "workspace:*",
+    "@dailydish/shared": "workspace:*",
     "@hono/node-server": "^1.19.11",
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
     "drizzle-orm": "0.39.3",
-    "hono": "^4.12.9"
+    "hono": "^4.12.9",
+    "resend": "^4.1.2"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
