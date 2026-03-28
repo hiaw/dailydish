@@ -1,17 +1,122 @@
 ---
-
+export const prerender = true;
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DailyDish — Your Personal AI Chef</title>
+    <meta name="description" content="Let your AI assistant plan dinner, track your kitchen, and hit your nutrition goals — effortlessly." />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #fafaf9; color: #1a1a1a; }
+      .hero {
+        background: linear-gradient(135deg, #1B4332 0%, #2d6a4f 100%);
+        color: white;
+        padding: 6rem 2rem;
+        text-align: center;
+      }
+      .hero h1 { font-size: 3rem; font-weight: 700; margin-bottom: 1rem; }
+      .hero p { font-size: 1.25rem; opacity: 0.9; max-width: 600px; margin: 0 auto 2rem; }
+      .cta {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: white;
+        color: #1B4332;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.125rem;
+      }
+      .cta:hover { opacity: 0.9; }
+      .features { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+      .features h2 { font-size: 2rem; text-align: center; margin-bottom: 2rem; }
+      .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+      .feature { text-align: center; padding: 1.5rem; }
+      .feature-icon { font-size: 3rem; margin-bottom: 1rem; }
+      .feature h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+      .feature p { color: #666; }
+      .how-it-works { background: white; padding: 4rem 2rem; }
+      .how-it-works h2 { font-size: 2rem; text-align: center; margin-bottom: 2rem; }
+      .steps { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+      .step { display: flex; gap: 1rem; align-items: flex-start; }
+      .step-num { background: #1B4332; color: white; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; }
+      .step-content h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+      .step-content p { color: #666; }
+      .audience { padding: 4rem 2rem; max-width: 800px; margin: 0 auto; }
+      .audience h2 { font-size: 1.5rem; text-align: center; margin-bottom: 2rem; }
+      .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+      .audience-item { background: white; padding: 1rem 1.5rem; border-radius: 8px; border-left: 4px solid #1B4332; }
+      footer { background: #1a1a1a; color: #888; padding: 2rem; text-align: center; font-size: 0.875rem; }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <h1>Your Personal AI Chef, Always Ready</h1>
+      <p>Let your assistant plan dinner, track your kitchen, and hit your nutrition goals — effortlessly.</p>
+      <a href="/signup" class="cta">Get Started Free</a>
+    </section>
+
+    <section class="features">
+      <h2>Everything you need to eat better</h2>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="feature-icon">🍳</div>
+          <h3>Meal Plans on Autopilot</h3>
+          <p>Personalized daily meals based on your inventory and goals. No more "what's for dinner?"</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🛒</div>
+          <h3>Smart Shopping Lists</h3>
+          <p>Weekly lists sent to your email, optimized to reduce food waste and save you time.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <h3>Hit Your Macros</h3>
+          <p>Track protein, carbs, and fat without spreadsheets. Your chef keeps you on target.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Sign up and tell us about your kitchen</h3>
+            <p>Share your location, dietary preferences, and health goals in 2 minutes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Your AI chef learns your preferences</h3>
+            <p>It gets smarter about your taste, your schedule, and what's in your fridge.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Get daily meal plans and weekly shopping lists</h3>
+            <p>Sent to your email automatically. Just cook and enjoy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience">
+      <h2>Built for people who actually cook</h2>
+      <div class="audience-grid">
+        <div class="audience-item">For busy parents who want healthy dinners without the stress</div>
+        <div class="audience-item">For fitness enthusiasts hitting exact macro targets</div>
+        <div class="audience-item">For eco-conscious cooks who hate food waste</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>DailyDish — Your personal AI chef. Built with care.</p>
+    </footer>
+  </body>
 </html>

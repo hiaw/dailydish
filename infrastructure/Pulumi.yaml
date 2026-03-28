@@ -1,0 +1,9 @@
+name: dailydish-platform
+
+runtime: nodejs
+
+config:
+  cloudflare:zone-name:
+    default: dailydish.com
+  fly-org:
+    default: personal

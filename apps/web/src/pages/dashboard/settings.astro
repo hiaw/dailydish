@@ -1,0 +1,120 @@
+---
+import ChatInterface from '../../components/ChatInterface';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #fafaf9; min-height: 100vh; padding: 2rem 1rem; }
+      .container { max-width: 640px; margin: 0 auto; }
+      h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: #1a1a1a; }
+      .card { background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+      .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: #333; }
+      .field { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #f5f5f4; }
+      .field:last-child { border-bottom: none; }
+      .field-label { color: #666; font-size: 0.875rem; }
+      .field-value { font-weight: 500; color: #1a1a1a; }
+      .danger-zone { border: 1px solid #fca5a5; background: #fef2f2; }
+      .danger-zone h2 { color: #dc2626; }
+      .btn-danger {
+        width: 100%;
+        padding: 0.75rem;
+        background: #dc2626;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .btn-danger:hover { background: #b91c1c; }
+      .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+      .status-active { background: #dcfce7; color: #166534; }
+      .status-pending { background: #fef9c3; color: #854d0e; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Account Settings</h1>
+
+      <div class="card">
+        <h2>Profile</h2>
+        <div class="field">
+          <span class="field-label">Name</span>
+          <span class="field-value" id="name">Loading...</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Email</span>
+          <span class="field-value" id="email">Loading...</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Subscription</span>
+          <span class="status-badge status-active" id="subscription">Loading...</span>
+        </div>
+      </div>
+
+      <div class="card danger-zone">
+        <h2>Danger Zone</h2>
+        <p style="color: #666; font-size: 0.875rem; margin-bottom: 1rem;">
+          Once you delete your account, there is no going back. All your data, meal plans, inventory, and AI chef history will be permanently destroyed.
+        </p>
+        <button class="btn-danger" id="deleteBtn">Delete My Account</button>
+      </div>
+    </div>
+
+    <script>
+      const deleteBtn = document.getElementById('deleteBtn');
+      deleteBtn?.addEventListener('click', async () => {
+        const confirmed = window.confirm('Are you sure you want to delete your account? This cannot be undone.');
+        if (!confirmed) return;
+        const typed = window.prompt('Type DELETE to confirm:');
+        if (typed !== 'DELETE') {
+          alert('Deletion cancelled.');
+          return;
+        }
+        try {
+          const res = await fetch('/api/account/delete', {
+            method: 'POST',
+            credentials: 'include',
+          });
+          if (res.ok) {
+            window.location.href = '/?deleted=true';
+          } else {
+            alert('Failed to delete account. Please try again.');
+          }
+        } catch {
+          alert('Failed to delete account. Please try again.');
+        }
+      });
+
+      async function loadProfile() {
+        try {
+          const res = await fetch('/api/account/profile', { credentials: 'include' });
+          if (res.ok) {
+            const data = await res.json();
+            const nameEl = document.getElementById('name');
+            const emailEl = document.getElementById('email');
+            const subEl = document.getElementById('subscription');
+            if (nameEl) nameEl.textContent = data.name || 'Not set';
+            if (emailEl) emailEl.textContent = data.email || 'Not set';
+            if (subEl) {
+              subEl.textContent = data.subscriptionStatus || 'Unknown';
+              subEl.className = 'status-badge ' + (data.subscriptionStatus === 'active' ? 'status-active' : 'status-pending');
+            }
+          }
+        } catch { /* ignore */ }
+      }
+      loadProfile();
+    </script>
+  </body>
+</html>

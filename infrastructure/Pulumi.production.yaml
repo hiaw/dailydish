@@ -1,0 +1,11 @@
+import * as pulumi from '@pulumi/pulumi';
+
+const config = new pulumi.Config();
+
+const zoneName = config.require('cloudflare:zone-name');
+const flyOrg = config.get('fly-org') || 'personal';
+
+export const configProduction = {
+  cloudflare: { zoneName },
+  fly: { org: flyOrg },
+};

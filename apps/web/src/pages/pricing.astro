@@ -1,0 +1,50 @@
+---
+export const prerender = true;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing — DailyDish</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #fafaf9; min-height: 100vh; display: flex; flex-direction: column; }
+      header { background: #1B4332; color: white; padding: 1rem 2rem; }
+      header a { color: white; text-decoration: none; }
+      main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+      .pricing-card { background: white; border-radius: 16px; padding: 3rem; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+      .price { font-size: 4rem; font-weight: 700; color: #1B4332; margin: 1.5rem 0; }
+      .price span { font-size: 1.5rem; font-weight: 400; color: #666; }
+      .features-list { list-style: none; text-align: left; margin: 1.5rem 0; }
+      .features-list li { padding: 0.75rem 0; border-bottom: 1px solid #f5f5f4; color: #333; }
+      .features-list li::before { content: '✓'; color: #1B4332; margin-right: 0.5rem; font-weight: 600; }
+      .cta { display: block; width: 100%; padding: 1rem; background: #1B4332; color: white; border: none; border-radius: 8px; font-size: 1.125rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+      .cta:hover { opacity: 0.9; }
+      .login-link { margin-top: 1rem; font-size: 0.875rem; color: #666; }
+      .login-link a { color: #1B4332; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">← DailyDish</a>
+    </header>
+    <main>
+      <div class="pricing-card">
+        <h1>Simple, transparent pricing</h1>
+        <div class="price">$9<span>/month</span></div>
+        <p style="color: #666;">Cancel anytime. No hidden fees.</p>
+        <ul class="features-list">
+          <li>Personal AI chef available 24/7</li>
+          <li>Daily personalized meal plans</li>
+          <li>Weekly smart shopping lists</li>
+          <li>Kitchen inventory tracking</li>
+          <li>Macro and nutrition tracking</li>
+          <li>Email delivery of meal plans</li>
+        </ul>
+        <a href="/signup" class="cta">Start Your Free Trial</a>
+        <p class="login-link">Already have an account? <a href="/login">Sign in</a></p>
+      </div>
+    </main>
+  </body>
+</html>

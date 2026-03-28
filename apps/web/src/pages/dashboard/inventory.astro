@@ -1,0 +1,51 @@
+---
+import ChatInterface from '../../components/ChatInterface';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kitchen Inventory</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #fafaf9; height: 100vh; display: flex; flex-direction: column; }
+      header { background: #1B4332; color: white; padding: 1rem 1.5rem; }
+      header h1 { font-size: 1.25rem; font-weight: 600; }
+      header p { font-size: 0.875rem; opacity: 0.8; margin-top: 0.25rem; }
+      main { flex: 1; overflow: hidden; }
+      .suggestions {
+        padding: 0.75rem 1rem;
+        background: white;
+        border-bottom: 1px solid #e5e5e5;
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .suggestion {
+        padding: 0.5rem 0.75rem;
+        background: #f5f5f4;
+        border: 1px solid #e5e5e5;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        cursor: pointer;
+      }
+      .suggestion:hover { background: #e5e5e5; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🛒 Kitchen Inventory</h1>
+      <p>Tell your chef what you bought, used, or what's running low</p>
+    </header>
+    <div class="suggestions">
+      <button class="suggestion" data-msg="I bought">I bought...</button>
+      <button class="suggestion" data-msg="I used some">I used...</button>
+      <button class="suggestion" data-msg="What's in my fridge?">What's in my fridge?</button>
+      <button class="suggestion" data-msg="What's expiring soon?">What's expiring soon?</button>
+    </div>
+    <main>
+      <ChatInterface client:load />
+    </main>
+  </body>
+</html>

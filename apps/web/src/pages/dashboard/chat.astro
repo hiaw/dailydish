@@ -1,0 +1,47 @@
+---
+import ChatInterface from '../../components/ChatInterface';
+import AgentStatusBadge, { useAgentStatus } from '../../components/AgentStatusBadge';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat with Your Chef</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #fafaf9;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background: #1B4332;
+        color: white;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header h1 {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      main {
+        flex: 1;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🍳 Chat with Your Chef</h1>
+      <div id="status"></div>
+    </header>
+    <main>
+      <ChatInterface client:load />
+    </main>
+  </body>
+</html>
