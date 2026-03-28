@@ -7,6 +7,7 @@ import health from './routes/health';
 import { payments, webhooks } from './routes/payments';
 import { provisioning } from './routes/provisioning';
 import { agent } from './routes/agent';
+import { onboarding } from './routes/onboarding';
 import { auth } from '@dailydish/auth';
 
 const app = new Hono();
@@ -27,6 +28,7 @@ app.use('/api/*', async (c, next) => {
 
 app.route('/health', health);
 app.route('/api/payments', payments);
+app.route('/api/onboarding', onboarding);
 app.route('/api/agent', provisioning);
 app.route('/api/agent', agent);
 

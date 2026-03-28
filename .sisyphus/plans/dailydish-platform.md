@@ -1276,15 +1276,15 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - If `onboarding_completed === true`, redirect to dashboard
 
 **QA**:
-- Onboarding quiz renders all 5 steps
-- Each step validates before allowing progression
-- Location field accepts free text (min 2 chars)
-- Dietary culture shows all options from `DIETARY_CULTURES`
-- Macro targets only appear when "muscle-gain" or "weight-loss" is selected
-- Submit sends valid `onboardingSchema` payload to API
-- API returns 400 for invalid payloads with specific field errors
-- Successful submission triggers provisioning and welcome email
-- Revisiting `/onboarding` after completion redirects to dashboard
+- [ ] Onboarding quiz renders all 5 steps
+- [ ] Each step validates before allowing progression
+- [ ] Location field accepts free text (min 2 chars)
+- [ ] Dietary culture shows all options from `DIETARY_CULTURES`
+- [ ] Macro targets only appear when "muscle-gain" or "weight-loss" is selected
+- [ ] Submit sends valid `onboardingSchema` payload to API
+- [ ] API returns 400 for invalid payloads with specific field errors
+- [ ] Successful submission triggers provisioning and welcome email
+- [ ] Revisiting `/onboarding` after completion redirects to dashboard
 
 ---
 
