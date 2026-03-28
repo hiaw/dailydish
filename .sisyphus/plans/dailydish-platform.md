@@ -1276,15 +1276,15 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - If `onboarding_completed === true`, redirect to dashboard
 
 **QA**:
-- [ ] Onboarding quiz renders all 5 steps
-- [ ] Each step validates before allowing progression
-- [ ] Location field accepts free text (min 2 chars)
-- [ ] Dietary culture shows all options from `DIETARY_CULTURES`
-- [ ] Macro targets only appear when "muscle-gain" or "weight-loss" is selected
-- [ ] Submit sends valid `onboardingSchema` payload to API
-- [ ] API returns 400 for invalid payloads with specific field errors
-- [ ] Successful submission triggers provisioning and welcome email
-- [ ] Revisiting `/onboarding` after completion redirects to dashboard
+- [x] Onboarding quiz renders all 5 steps
+- [x] Each step validates before allowing progression
+- [x] Location field accepts free text (min 2 chars)
+- [x] Dietary culture shows all options from `DIETARY_CULTURES`
+- [x] Macro targets only appear when "muscle-gain" or "weight-loss" is selected
+- [x] Submit sends valid `onboardingSchema` payload to API
+- [x] API returns 400 for invalid payloads with specific field errors
+- [x] Successful submission triggers provisioning and welcome email
+- [x] Revisiting `/onboarding` after completion redirects to dashboard
 
 ---
 
@@ -1321,14 +1321,14 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Page title: "Chat with Your Chef"
 
 **QA**:
-- Chat messages render with correct role styling (user right-aligned, chef left-aligned)
-- SSE streaming displays content character-by-character (or chunk-by-chunk) in real-time
-- Sending a message while agent is stopped shows "Starting..." status briefly
-- Agent status badge reflects actual status from API
-- Empty state message shows on first visit with no chat history
-- Input is disabled while a response is streaming
-- Error states show retry mechanism
-- Messages auto-scroll to bottom when new content arrives
+- [x] Chat messages render with correct role styling (user right-aligned, chef left-aligned)
+- [x] SSE streaming displays content character-by-character (or chunk-by-chunk) in real-time
+- [x] Sending a message while agent is stopped shows "Starting..." status briefly
+- [x] Agent status badge reflects actual status from API
+- [x] Empty state message shows on first visit with no chat history
+- [x] Input is disabled while a response is streaming
+- [x] Error states show retry mechanism
+- [x] Messages auto-scroll to bottom when new content arrives
 
 ---
 
@@ -1356,10 +1356,10 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Subheading: "Tell your chef what you bought, used, or what's running low"
 
 **QA**:
-- Inventory page renders with suggestion chips
-- Clicking a suggestion pre-fills the input
-- Messages route to agent and stream back responses
-- Page uses `DashboardLayout` with proper nav highlighting
+- [x] Inventory page renders with suggestion chips
+- [x] Clicking a suggestion pre-fills the input
+- [x] Messages route to agent and stream back responses
+- [x] Page uses `DashboardLayout` with proper nav highlighting
 
 ---
 
@@ -1384,9 +1384,9 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Subheading: "Get personalized meal suggestions based on your inventory and preferences"
 
 **QA**:
-- Meal plan page renders with suggestion chips
-- Agent responses about meals include formatting (prep time, difficulty where applicable)
-- Page is auth-gated via DashboardLayout
+- [x] Meal plan page renders with suggestion chips
+- [x] Agent responses about meals include formatting (prep time, difficulty where applicable)
+- [x] Page is auth-gated via DashboardLayout
 
 ---
 
@@ -1429,12 +1429,12 @@ active → pending_deletion (user clicks delete, Day 0 email sent)
    - Test batch size constant is respected
 
 **QA**:
-- `bun test --filter api` passes cron tests
-- Staggered batching never sends more than 50 requests simultaneously
-- Failed agent messages in a batch don't prevent remaining messages
-- Time-based scheduling only triggers within ±5 min window
-- Total processing time for 1000 users: ~10 minutes (20 batches × 30s intervals)
-- Interval is set up in the API entry point
+- [x] `bunx vitest run apps/api --config apps/api/vitest.config.ts` passes cron tests
+- [x] Staggered batching never sends more than 50 requests simultaneously
+- [x] Failed agent messages in a batch don't prevent remaining messages
+- [x] Time-based scheduling only triggers within ±5 min window
+- [x] Total processing time for 1000 users: ~10 minutes (20 batches × 30s intervals)
+- [x] Interval is set up in the API entry point
 
 ---
 
